@@ -1,13 +1,12 @@
 # Cloud preview servers
 
-The public site's checks run on Modal, with the Mac mini as backup. The cloud server is the preview
+The public site's checks run on Modal. The Mac mini no longer serves the site (retired 2026-12-02). The cloud server is the preview
 server with the classifier as ONNX (no torch, no Binoculars pair): about 800 MB of memory, 0.3–0.5 s a
 check once the model is loaded.
 
 ```
 visitor ─▶ Worker (ops/edge) ─▶ pages: GitHub Pages (.github/workflows/site.yml)
                              └▶ /api: BACKENDS in order ─▶ Modal (scales to zero)
-                                                       └▶ origin: the Mac mini tunnel
                                   all down ─▶ 503 offline ─▶ the app shows example results
 ```
 

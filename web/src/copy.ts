@@ -88,7 +88,7 @@ export function describeError(e: unknown, limits: Status['limits'] = LIMITS_FALL
       return {
         code: err.code,
         title: 'Squint is offline.',
-        body: 'The Mac mini it runs on isn’t answering right now. Try again later. Your text is still here.',
+        body: 'The checking server isn’t answering right now. Try again later. Your text is still here.',
         retry: true,
         link: runIt,
       };
@@ -140,7 +140,7 @@ export function describeError(e: unknown, limits: Status['limits'] = LIMITS_FALL
 }
 
 export const notes = {
-  privacy: 'Nothing you paste is stored. Squint runs on a private machine and forgets each result after 10 minutes.',
+  privacy: 'Nothing you paste is stored. Squint forgets each result after 10 minutes.',
 };
 
 /** Shown under every reading. calibration/classifier.json: Claude texts of 50–149 words called human, 2026-10-27. */

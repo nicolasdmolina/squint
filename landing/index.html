@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Squint · See why text reads like AI</title>
-<meta name="description" content="Squint checks whether writing was likely made by AI and marks the exact words behind its answer. Runs on one private machine. Nothing you paste is stored.">
+<meta name="description" content="Squint checks whether writing was likely made by AI and marks the exact words behind its answer. Nothing you paste is stored.">
 <meta property="og:title" content="Squint · See why text reads like AI">
 <meta property="og:description" content="An AI writing check that shows its working, word by word.">
 <meta property="og:type" content="website">
@@ -462,7 +462,7 @@ footer .fine a { text-decoration: underline; text-decoration-color: var(--line-s
         <li><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><div><h3>Evidence you can point to</h3><p>Flagged passages are marked on your text. In the Mac app, tap any word to see what the model expected there and where the real word ranked.</p></div></li>
         <li><svg class="i" aria-hidden="true"><use href="#i-gauge"/></svg><div><h3>Honest about doubt</h3><p>Under 150 words you get a low confidence label. Under 50 you get no verdict at all.</p></div></li>
         <li><svg class="i" aria-hidden="true"><use href="#i-scales"/></svg><div><h3>Fair to English learners</h3><p>Plain or formulaic writing isn’t treated as cheating. Learner essays are measured as their own group.</p></div></li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg><div><h3>Private by default</h3><p>Runs on one Mac mini with no cloud AI. Nothing you paste is saved, and results are gone after 10 minutes.</p></div></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg><div><h3>Private by default</h3><p>No third party AI sees your text. Nothing you paste is saved, and results are gone after 10 minutes.</p></div></li>
       </ul>
     </div>
   </section>
@@ -540,11 +540,11 @@ footer .fine a { text-decoration: underline; text-decoration-color: var(--line-s
       <div class="faq reveal">
         <details><summary>Is a “Likely AI” result proof?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. It means the text reads like current ChatGPT or Claude writing. Treat it as a reason to look closer and talk to the writer, never as a verdict on its own.</p></details>
         <details><summary>How much text do I need?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>At least 20 words to check, 50 for a verdict, and 150 for the AI written share. Results are most reliable from 150 words up. This site takes up to 500 words a check.</p></details>
-        <details id="privacy"><summary>Do you store what I paste?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. Text is checked in memory on one Mac mini and never written to disk. Results are dropped after 10 minutes, and no third party AI service sees your text. The Mac app never sends it anywhere.</p></details>
+        <details id="privacy"><summary>Do you store what I paste?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. Text is checked in memory on a cloud server and never written to disk. Results are dropped after 10 minutes, and no third party AI service sees your text. The Mac app never sends it anywhere.</p></details>
         <details><summary>Will it flag writers who are still learning English?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>It wrongly flagged 0 of 512 learner essays in testing, and 0 of 600 on a fresh set. Simple or formulaic writing is not treated as a sign of AI on its own. College essays are the weak spot: about 4 to 6% are wrongly flagged.</p></details>
         <details><summary>Which AI models can it detect?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Current ChatGPT and Claude. Older models are mostly missed, and Gemini hasn’t been tested yet. The known gaps are listed in the app next to every verdict.</p></details>
-        <details><summary>Why don’t I see every word marked?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>The word marks come from two 7 billion parameter models, too heavy to run for everyone on one Mac mini. This site runs the classifier and marks whole passages. The Mac app runs both on your own computer.</p></details>
-        <details><summary>Why is there a limit of 3 checks an hour?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Every check runs on one Mac mini at home. The limit keeps it free for everyone. The Mac app has no limit.</p></details>
+        <details><summary>Why don’t I see every word marked?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>The word marks come from two 7 billion parameter models, too heavy to run for everyone on a free website. This site runs the classifier and marks whole passages. The Mac app runs both on your own computer.</p></details>
+        <details><summary>Why is there a limit of 3 checks an hour?<svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>The limit keeps the site free to run. The Mac app has no limit.</p></details>
       </div>
     </div>
   </section>
