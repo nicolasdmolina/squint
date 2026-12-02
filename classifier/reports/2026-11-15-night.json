@@ -1,0 +1,71 @@
+{
+  "night": "2026-11-14",
+  "report_date": "2026-11-15",
+  "exit": 3,
+  "stages": {
+    "fetch": {
+      "status": "skipped",
+      "at": "2026-11-14T23:00:05",
+      "reason": "human data complete"
+    },
+    "plan": {
+      "status": "done",
+      "at": "2026-11-14T23:00:06",
+      "rc": 0
+    },
+    "generate": {
+      "status": "done",
+      "at": "2026-11-15T08:45:09",
+      "generators": [
+        "chatgpt",
+        "claude"
+      ],
+      "rcs": {
+        "generate-chatgpt": 0,
+        "generate-claude": 0
+      }
+    },
+    "build": {
+      "status": "skipped",
+      "at": "2026-11-14T23:00:06",
+      "reason": "resuming unfinished run modernbert-base-2dc0194f1394514f-epochs3"
+    },
+    "train": {
+      "status": "done",
+      "at": "2026-11-15T03:23:29",
+      "rc": 0
+    },
+    "evaluate": {
+      "status": "done",
+      "at": "2026-11-15T03:30:41",
+      "rc": 0
+    },
+    "build-2": {
+      "status": "done",
+      "at": "2026-11-15T03:30:46",
+      "rc": 0
+    },
+    "train-2": {
+      "status": "stopped",
+      "at": "2026-11-15T08:45:08",
+      "rc": 3,
+      "reason": "stage deadline"
+    },
+    "evaluate-2": {
+      "status": "skipped",
+      "at": "2026-11-15T08:45:08",
+      "reason": "no finished run without a report"
+    },
+    "chart": {
+      "status": "done",
+      "at": "2026-11-15T08:45:09",
+      "rc": 0
+    },
+    "night": {
+      "status": "finished",
+      "at": "2026-11-15T08:45:09",
+      "exit": 3
+    }
+  },
+  "stub": false
+}

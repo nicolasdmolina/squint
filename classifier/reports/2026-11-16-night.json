@@ -1,0 +1,71 @@
+{
+  "night": "2026-11-15",
+  "report_date": "2026-11-16",
+  "exit": 0,
+  "stages": {
+    "fetch": {
+      "status": "skipped",
+      "at": "2026-11-15T23:00:05",
+      "reason": "human data complete"
+    },
+    "plan": {
+      "status": "done",
+      "at": "2026-11-15T23:00:06",
+      "rc": 0
+    },
+    "generate": {
+      "status": "done",
+      "at": "2026-11-16T07:14:14",
+      "generators": [
+        "chatgpt",
+        "claude"
+      ],
+      "rcs": {
+        "generate-chatgpt": 0,
+        "generate-claude": 0
+      }
+    },
+    "build": {
+      "status": "skipped",
+      "at": "2026-11-15T23:00:06",
+      "reason": "resuming unfinished run modernbert-base-bdf0fb913e8f952b-epochs3"
+    },
+    "train": {
+      "status": "done",
+      "at": "2026-11-15T23:04:47",
+      "rc": 0
+    },
+    "evaluate": {
+      "status": "done",
+      "at": "2026-11-15T23:13:21",
+      "rc": 0
+    },
+    "build-2": {
+      "status": "done",
+      "at": "2026-11-15T23:13:27",
+      "rc": 0
+    },
+    "train-2": {
+      "status": "done",
+      "at": "2026-11-16T07:05:54",
+      "reason": "Squint did not answer /api/status in time (busy)",
+      "rc": 0
+    },
+    "evaluate-2": {
+      "status": "done",
+      "at": "2026-11-16T07:14:13",
+      "rc": 0
+    },
+    "chart": {
+      "status": "done",
+      "at": "2026-11-16T07:14:14",
+      "rc": 0
+    },
+    "night": {
+      "status": "finished",
+      "at": "2026-11-16T07:14:14",
+      "exit": 0
+    }
+  },
+  "stub": false
+}
