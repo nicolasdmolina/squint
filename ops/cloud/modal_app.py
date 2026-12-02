@@ -7,6 +7,7 @@ The image downloads the promoted detector's ONNX export from its GitHub release 
 so publish before deploying. See ops/cloud/README.md.
 """
 
+import base64
 from pathlib import Path
 
 import modal
@@ -35,7 +36,8 @@ image = (
     .pip_install(*PACKAGES)
     .env({"PYTHONPATH": f"{SRV}/server/src", "SQUINT_MODE": "preview", "SQUINT_WEB_DIST": "/nonexistent"})
     .add_local_file(REPO / "calibration" / "classifier.json", f"{SRV}/calibration/classifier.json", copy=True)
-    .run_commands(f"cd {SRV} && python -c '{FETCH_DETECTOR}'")
+    # the image builder reads each command as one line, so the script travels base64-encoded
+    .run_commands(f"cd {SRV} && echo {base64.b64encode(FETCH_DETECTOR.encode()).decode()} | base64 -d | python")
     .add_local_file(REPO / "calibration" / "thresholds.json", f"{SRV}/calibration/thresholds.json")
     .add_local_file(REPO / "calibration" / "report.json", f"{SRV}/calibration/report.json")
     .add_local_file(REPO / "server" / "squint.toml", f"{SRV}/server/squint.toml")
