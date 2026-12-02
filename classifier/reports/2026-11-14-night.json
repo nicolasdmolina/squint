@@ -1,0 +1,56 @@
+{
+  "night": "2026-11-13",
+  "report_date": "2026-11-14",
+  "exit": 3,
+  "stages": {
+    "fetch": {
+      "status": "skipped",
+      "at": "2026-11-13T23:00:05",
+      "reason": "human data complete"
+    },
+    "plan": {
+      "status": "done",
+      "at": "2026-11-13T23:00:06",
+      "rc": 0
+    },
+    "generate": {
+      "status": "stopped",
+      "at": "2026-11-14T09:30:01",
+      "generators": [
+        "chatgpt",
+        "claude"
+      ],
+      "rcs": {
+        "generate-chatgpt": 75,
+        "generate-claude": 0
+      }
+    },
+    "build": {
+      "status": "skipped",
+      "at": "2026-11-13T23:00:06",
+      "reason": "resuming unfinished run modernbert-base-2dc0194f1394514f-epochs3"
+    },
+    "train": {
+      "status": "stopped",
+      "at": "2026-11-14T08:45:29",
+      "reason": "no time left before its deadline",
+      "rc": 3
+    },
+    "evaluate": {
+      "status": "skipped",
+      "at": "2026-11-14T08:45:29",
+      "reason": "no finished run without a report"
+    },
+    "chart": {
+      "status": "done",
+      "at": "2026-11-14T08:45:30",
+      "rc": 0
+    },
+    "night": {
+      "status": "finished",
+      "at": "2026-11-14T09:30:01",
+      "exit": 3
+    }
+  },
+  "stub": false
+}

@@ -1,0 +1,3599 @@
+{
+  "date": "2026-11-16-2",
+  "run": "modernbert-base-03283bc660ebde51-epochs3",
+  "model": "answerdotai/ModernBERT-base",
+  "dataset_hash": "03283bc660ebde51",
+  "trained": {
+    "finished_at": "2026-11-16T07:05:42-0500",
+    "steps": 2438,
+    "model": "answerdotai/ModernBERT-base",
+    "amp": "bf16",
+    "dataset_hash": "03283bc660ebde51",
+    "train_rows": 23660
+  },
+  "cap": 0.01,
+  "min_chatgpt_catch": 0.5,
+  "gate": {
+    "pass": true,
+    "recommended_rule": "combined",
+    "rules": {
+      "classifier_only": {
+        "pass": true,
+        "checks": {
+          "false_flags_overall": true,
+          "false_flags_non_native": true,
+          "chatgpt_catch": true
+        },
+        "false_flags_overall": {
+          "n": 1340,
+          "flagged": 1,
+          "rate": 0.0007,
+          "ci95": [
+            0.0001,
+            0.0042
+          ]
+        },
+        "false_flags_non_native": {
+          "n": 512,
+          "flagged": 0,
+          "rate": 0.0,
+          "ci95": [
+            0.0,
+            0.0074
+          ]
+        },
+        "chatgpt_catch_holdout": {
+          "n": 751,
+          "flagged": 741,
+          "rate": 0.9867,
+          "ci95": [
+            0.9757,
+            0.9928
+          ]
+        }
+      },
+      "combined": {
+        "pass": true,
+        "checks": {
+          "false_flags_overall": true,
+          "false_flags_non_native": true,
+          "chatgpt_catch": true
+        },
+        "false_flags_overall": {
+          "n": 1340,
+          "flagged": 4,
+          "rate": 0.003,
+          "ci95": [
+            0.0012,
+            0.0077
+          ]
+        },
+        "false_flags_non_native": {
+          "n": 512,
+          "flagged": 3,
+          "rate": 0.0059,
+          "ci95": [
+            0.002,
+            0.0171
+          ]
+        },
+        "chatgpt_catch_holdout": {
+          "n": 751,
+          "flagged": 742,
+          "rate": 0.988,
+          "ci95": [
+            0.9774,
+            0.9937
+          ]
+        }
+      }
+    },
+    "min_words": 50,
+    "short_texts_info": {
+      "classifier_only": {
+        "pass": false,
+        "checks": {
+          "false_flags_overall": false,
+          "false_flags_non_native": false,
+          "chatgpt_catch": true
+        },
+        "false_flags_overall": {
+          "n": 750,
+          "flagged": 19,
+          "rate": 0.0253,
+          "ci95": [
+            0.0163,
+            0.0392
+          ]
+        },
+        "false_flags_non_native": {
+          "n": 297,
+          "flagged": 4,
+          "rate": 0.0135,
+          "ci95": [
+            0.0052,
+            0.0341
+          ]
+        },
+        "chatgpt_catch_holdout": {
+          "n": 430,
+          "flagged": 376,
+          "rate": 0.8744,
+          "ci95": [
+            0.8397,
+            0.9025
+          ]
+        }
+      },
+      "combined": {
+        "pass": false,
+        "checks": {
+          "false_flags_overall": false,
+          "false_flags_non_native": false,
+          "chatgpt_catch": true
+        },
+        "false_flags_overall": {
+          "n": 750,
+          "flagged": 33,
+          "rate": 0.044,
+          "ci95": [
+            0.0315,
+            0.0611
+          ]
+        },
+        "false_flags_non_native": {
+          "n": 297,
+          "flagged": 18,
+          "rate": 0.0606,
+          "ci95": [
+            0.0387,
+            0.0938
+          ]
+        },
+        "chatgpt_catch_holdout": {
+          "n": 430,
+          "flagged": 380,
+          "rate": 0.8837,
+          "ci95": [
+            0.85,
+            0.9107
+          ]
+        }
+      }
+    }
+  },
+  "cutoffs": {
+    "classifier_only": {
+      "t": 0.9991306662559509,
+      "binding": "all",
+      "n_tune_human": 1752
+    },
+    "combined": {
+      "t": 0.6074303388595581,
+      "b_cut": null,
+      "catch": 0.992,
+      "false_flags": 0.005291005291005291,
+      "binding": "all",
+      "n_tune_human": 189,
+      "n_tune_ai": 125
+    }
+  },
+  "by_rule": {
+    "classifier_only": {
+      "heldout": {
+        "ai": {
+          "*all*|chatgpt": {
+            "n": 1696,
+            "flagged": 1650,
+            "catch": 0.9729,
+            "ci95": [
+              0.964,
+              0.9796
+            ]
+          },
+          "*all*|claude": {
+            "n": 1669,
+            "flagged": 1521,
+            "catch": 0.9113,
+            "ci95": [
+              0.8967,
+              0.924
+            ]
+          },
+          "chatgpt|chatgpt": {
+            "n": 1696,
+            "flagged": 1650,
+            "catch": 0.9729,
+            "ci95": [
+              0.964,
+              0.9796
+            ]
+          },
+          "claude|claude": {
+            "n": 1669,
+            "flagged": 1521,
+            "catch": 0.9113,
+            "ci95": [
+              0.8967,
+              0.924
+            ]
+          }
+        },
+        "human": {
+          "*all*": {
+            "n": 1724,
+            "flagged": 13,
+            "false_flag": 0.0075,
+            "ci95": [
+              0.0044,
+              0.0129
+            ]
+          },
+          "*non_native*": {
+            "n": 157,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0239
+            ]
+          },
+          "amazon-reviews": {
+            "n": 70,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.052
+            ]
+          },
+          "arxiv": {
+            "n": 211,
+            "flagged": 3,
+            "false_flag": 0.0142,
+            "ci95": [
+              0.0048,
+              0.041
+            ]
+          },
+          "blogs": {
+            "n": 116,
+            "flagged": 1,
+            "false_flag": 0.0086,
+            "ci95": [
+              0.0015,
+              0.0472
+            ]
+          },
+          "essayforum": {
+            "n": 270,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.014
+            ]
+          },
+          "ghostbuster-news": {
+            "n": 45,
+            "flagged": 1,
+            "false_flag": 0.0222,
+            "ci95": [
+              0.0039,
+              0.1157
+            ]
+          },
+          "ghostbuster-wp": {
+            "n": 44,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0803
+            ]
+          },
+          "persuade": {
+            "n": 486,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0078
+            ]
+          },
+          "reddit": {
+            "n": 108,
+            "flagged": 3,
+            "false_flag": 0.0278,
+            "ci95": [
+              0.0095,
+              0.0785
+            ]
+          },
+          "stackexchange": {
+            "n": 114,
+            "flagged": 2,
+            "false_flag": 0.0175,
+            "ci95": [
+              0.0048,
+              0.0617
+            ]
+          },
+          "wikipedia": {
+            "n": 260,
+            "flagged": 3,
+            "false_flag": 0.0115,
+            "ci95": [
+              0.0039,
+              0.0334
+            ]
+          }
+        }
+      },
+      "heldout|150+": {
+        "ai": {
+          "*all*|chatgpt": {
+            "n": 439,
+            "flagged": 439,
+            "catch": 1.0,
+            "ci95": [
+              0.9913,
+              1.0
+            ]
+          },
+          "*all*|claude": {
+            "n": 430,
+            "flagged": 426,
+            "catch": 0.9907,
+            "ci95": [
+              0.9763,
+              0.9964
+            ]
+          },
+          "chatgpt|chatgpt": {
+            "n": 439,
+            "flagged": 439,
+            "catch": 1.0,
+            "ci95": [
+              0.9913,
+              1.0
+            ]
+          },
+          "claude|claude": {
+            "n": 430,
+            "flagged": 426,
+            "catch": 0.9907,
+            "ci95": [
+              0.9763,
+              0.9964
+            ]
+          }
+        },
+        "human": {
+          "*all*": {
+            "n": 478,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.008
+            ]
+          },
+          "*non_native*": {
+            "n": 52,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0688
+            ]
+          },
+          "amazon-reviews": {
+            "n": 3,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.5615
+            ]
+          },
+          "arxiv": {
+            "n": 35,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0989
+            ]
+          },
+          "blogs": {
+            "n": 34,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.1015
+            ]
+          },
+          "essayforum": {
+            "n": 90,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0409
+            ]
+          },
+          "ghostbuster-news": {
+            "n": 15,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.2039
+            ]
+          },
+          "ghostbuster-wp": {
+            "n": 14,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.2153
+            ]
+          },
+          "persuade": {
+            "n": 161,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0233
+            ]
+          },
+          "reddit": {
+            "n": 20,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "stackexchange": {
+            "n": 25,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.1332
+            ]
+          },
+          "wikipedia": {
+            "n": 81,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0453
+            ]
+          }
+        }
+      },
+      "heldout|20-49": {
+        "ai": {
+          "*all*|chatgpt": {
+            "n": 646,
+            "flagged": 601,
+            "catch": 0.9303,
+            "ci95": [
+              0.9081,
+              0.9475
+            ]
+          },
+          "*all*|claude": {
+            "n": 629,
+            "flagged": 508,
+            "catch": 0.8076,
+            "ci95": [
+              0.775,
+              0.8365
+            ]
+          },
+          "chatgpt|chatgpt": {
+            "n": 646,
+            "flagged": 601,
+            "catch": 0.9303,
+            "ci95": [
+              0.9081,
+              0.9475
+            ]
+          },
+          "claude|claude": {
+            "n": 629,
+            "flagged": 508,
+            "catch": 0.8076,
+            "ci95": [
+              0.775,
+              0.8365
+            ]
+          }
+        },
+        "human": {
+          "*all*": {
+            "n": 630,
+            "flagged": 8,
+            "false_flag": 0.0127,
+            "ci95": [
+              0.0064,
+              0.0249
+            ]
+          },
+          "*non_native*": {
+            "n": 52,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0688
+            ]
+          },
+          "amazon-reviews": {
+            "n": 38,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0918
+            ]
+          },
+          "arxiv": {
+            "n": 90,
+            "flagged": 2,
+            "false_flag": 0.0222,
+            "ci95": [
+              0.0061,
+              0.0774
+            ]
+          },
+          "blogs": {
+            "n": 41,
+            "flagged": 1,
+            "false_flag": 0.0244,
+            "ci95": [
+              0.0043,
+              0.126
+            ]
+          },
+          "essayforum": {
+            "n": 90,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0409
+            ]
+          },
+          "ghostbuster-news": {
+            "n": 15,
+            "flagged": 1,
+            "false_flag": 0.0667,
+            "ci95": [
+              0.0119,
+              0.2982
+            ]
+          },
+          "ghostbuster-wp": {
+            "n": 15,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.2039
+            ]
+          },
+          "persuade": {
+            "n": 162,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0232
+            ]
+          },
+          "reddit": {
+            "n": 44,
+            "flagged": 2,
+            "false_flag": 0.0455,
+            "ci95": [
+              0.0126,
+              0.1514
+            ]
+          },
+          "stackexchange": {
+            "n": 45,
+            "flagged": 1,
+            "false_flag": 0.0222,
+            "ci95": [
+              0.0039,
+              0.1157
+            ]
+          },
+          "wikipedia": {
+            "n": 90,
+            "flagged": 1,
+            "false_flag": 0.0111,
+            "ci95": [
+              0.002,
+              0.0603
+            ]
+          }
+        }
+      },
+      "heldout|50-149": {
+        "ai": {
+          "*all*|chatgpt": {
+            "n": 611,
+            "flagged": 610,
+            "catch": 0.9984,
+            "ci95": [
+              0.9908,
+              0.9997
+            ]
+          },
+          "*all*|claude": {
+            "n": 610,
+            "flagged": 587,
+            "catch": 0.9623,
+            "ci95": [
+              0.9441,
+              0.9747
+            ]
+          },
+          "chatgpt|chatgpt": {
+            "n": 611,
+            "flagged": 610,
+            "catch": 0.9984,
+            "ci95": [
+              0.9908,
+              0.9997
+            ]
+          },
+          "claude|claude": {
+            "n": 610,
+            "flagged": 587,
+            "catch": 0.9623,
+            "ci95": [
+              0.9441,
+              0.9747
+            ]
+          }
+        },
+        "human": {
+          "*all*": {
+            "n": 616,
+            "flagged": 5,
+            "false_flag": 0.0081,
+            "ci95": [
+              0.0035,
+              0.0189
+            ]
+          },
+          "*non_native*": {
+            "n": 53,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0676
+            ]
+          },
+          "amazon-reviews": {
+            "n": 29,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.117
+            ]
+          },
+          "arxiv": {
+            "n": 86,
+            "flagged": 1,
+            "false_flag": 0.0116,
+            "ci95": [
+              0.0021,
+              0.063
+            ]
+          },
+          "blogs": {
+            "n": 41,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0857
+            ]
+          },
+          "essayforum": {
+            "n": 90,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0409
+            ]
+          },
+          "ghostbuster-news": {
+            "n": 15,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.2039
+            ]
+          },
+          "ghostbuster-wp": {
+            "n": 15,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.2039
+            ]
+          },
+          "persuade": {
+            "n": 163,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.023
+            ]
+          },
+          "reddit": {
+            "n": 44,
+            "flagged": 1,
+            "false_flag": 0.0227,
+            "ci95": [
+              0.004,
+              0.1181
+            ]
+          },
+          "stackexchange": {
+            "n": 44,
+            "flagged": 1,
+            "false_flag": 0.0227,
+            "ci95": [
+              0.004,
+              0.1181
+            ]
+          },
+          "wikipedia": {
+            "n": 89,
+            "flagged": 2,
+            "false_flag": 0.0225,
+            "ci95": [
+              0.0062,
+              0.0783
+            ]
+          }
+        }
+      },
+      "holdout": {
+        "ai": {
+          "*all*|chatgpt": {
+            "n": 1181,
+            "flagged": 1117,
+            "catch": 0.9458,
+            "ci95": [
+              0.9314,
+              0.9573
+            ]
+          },
+          "*all*|claude": {
+            "n": 1150,
+            "flagged": 972,
+            "catch": 0.8452,
+            "ci95": [
+              0.8232,
+              0.865
+            ]
+          },
+          "chatgpt|chatgpt": {
+            "n": 1181,
+            "flagged": 1117,
+            "catch": 0.9458,
+            "ci95": [
+              0.9314,
+              0.9573
+            ]
+          },
+          "claude|claude": {
+            "n": 1150,
+            "flagged": 972,
+            "catch": 0.8452,
+            "ci95": [
+              0.8232,
+              0.865
+            ]
+          }
+        },
+        "human": {
+          "*all*": {
+            "n": 809,
+            "flagged": 4,
+            "false_flag": 0.0049,
+            "ci95": [
+              0.0019,
+              0.0126
+            ]
+          },
+          "*non_native*": {
+            "n": 809,
+            "flagged": 4,
+            "false_flag": 0.0049,
+            "ci95": [
+              0.0019,
+              0.0126
+            ]
+          },
+          "ellipse": {
+            "n": 633,
+            "flagged": 1,
+            "false_flag": 0.0016,
+            "ci95": [
+              0.0003,
+              0.0089
+            ]
+          },
+          "toefl91": {
+            "n": 176,
+            "flagged": 3,
+            "false_flag": 0.017,
+            "ci95": [
+              0.0058,
+              0.0489
+            ]
+          }
+        }
+      },
+      "holdout|150+": {
+        "ai": {
+          "*all*|chatgpt": {
+            "n": 323,
+            "flagged": 322,
+            "catch": 0.9969,
+            "ci95": [
+              0.9827,
+              0.9995
+            ]
+          },
+          "*all*|claude": {
+            "n": 317,
+            "flagged": 304,
+            "catch": 0.959,
+            "ci95": [
+              0.9311,
+              0.9759
+            ]
+          },
+          "chatgpt|chatgpt": {
+            "n": 323,
+            "flagged": 322,
+            "catch": 0.9969,
+            "ci95": [
+              0.9827,
+              0.9995
+            ]
+          },
+          "claude|claude": {
+            "n": 317,
+            "flagged": 304,
+            "catch": 0.959,
+            "ci95": [
+              0.9311,
+              0.9759
+            ]
+          }
+        },
+        "human": {
+          "*all*": {
+            "n": 208,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0181
+            ]
+          },
+          "*non_native*": {
+            "n": 208,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0181
+            ]
+          },
+          "ellipse": {
+            "n": 208,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0181
+            ]
+          }
+        }
+      },
+      "holdout|20-49": {
+        "ai": {
+          "*all*|chatgpt": {
+            "n": 430,
+            "flagged": 376,
+            "catch": 0.8744,
+            "ci95": [
+              0.8397,
+              0.9025
+            ]
+          },
+          "*all*|claude": {
+            "n": 417,
+            "flagged": 294,
+            "catch": 0.705,
+            "ci95": [
+              0.6596,
+              0.7468
+            ]
+          },
+          "chatgpt|chatgpt": {
+            "n": 430,
+            "flagged": 376,
+            "catch": 0.8744,
+            "ci95": [
+              0.8397,
+              0.9025
+            ]
+          },
+          "claude|claude": {
+            "n": 417,
+            "flagged": 294,
+            "catch": 0.705,
+            "ci95": [
+              0.6596,
+              0.7468
+            ]
+          }
+        },
+        "human": {
+          "*all*": {
+            "n": 297,
+            "flagged": 4,
+            "false_flag": 0.0135,
+            "ci95": [
+              0.0052,
+              0.0341
+            ]
+          },
+          "*non_native*": {
+            "n": 297,
+            "flagged": 4,
+            "false_flag": 0.0135,
+            "ci95": [
+              0.0052,
+              0.0341
+            ]
+          },
+          "ellipse": {
+            "n": 210,
+            "flagged": 1,
+            "false_flag": 0.0048,
+            "ci95": [
+              0.0008,
+              0.0265
+            ]
+          },
+          "toefl91": {
+            "n": 87,
+            "flagged": 3,
+            "false_flag": 0.0345,
+            "ci95": [
+              0.0118,
+              0.0965
+            ]
+          }
+        }
+      },
+      "holdout|50-149": {
+        "ai": {
+          "*all*|chatgpt": {
+            "n": 428,
+            "flagged": 419,
+            "catch": 0.979,
+            "ci95": [
+              0.9605,
+              0.9889
+            ]
+          },
+          "*all*|claude": {
+            "n": 416,
+            "flagged": 374,
+            "catch": 0.899,
+            "ci95": [
+              0.8663,
+              0.9244
+            ]
+          },
+          "chatgpt|chatgpt": {
+            "n": 428,
+            "flagged": 419,
+            "catch": 0.979,
+            "ci95": [
+              0.9605,
+              0.9889
+            ]
+          },
+          "claude|claude": {
+            "n": 416,
+            "flagged": 374,
+            "catch": 0.899,
+            "ci95": [
+              0.8663,
+              0.9244
+            ]
+          }
+        },
+        "human": {
+          "*all*": {
+            "n": 304,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0125
+            ]
+          },
+          "*non_native*": {
+            "n": 304,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0125
+            ]
+          },
+          "ellipse": {
+            "n": 215,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0176
+            ]
+          },
+          "toefl91": {
+            "n": 89,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0414
+            ]
+          }
+        }
+      },
+      "ood": {
+        "human": {
+          "*all*": {
+            "n": 1281,
+            "flagged": 16,
+            "false_flag": 0.0125,
+            "ci95": [
+              0.0077,
+              0.0202
+            ]
+          },
+          "ood-college-essay": {
+            "n": 210,
+            "flagged": 8,
+            "false_flag": 0.0381,
+            "ci95": [
+              0.0194,
+              0.0734
+            ]
+          },
+          "ood-cs224n": {
+            "n": 362,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0105
+            ]
+          },
+          "ood-gb-essay": {
+            "n": 447,
+            "flagged": 6,
+            "false_flag": 0.0134,
+            "ci95": [
+              0.0062,
+              0.029
+            ]
+          },
+          "ood-hewlett": {
+            "n": 262,
+            "flagged": 2,
+            "false_flag": 0.0076,
+            "ci95": [
+              0.0021,
+              0.0274
+            ]
+          }
+        }
+      },
+      "ood|150+": {
+        "human": {
+          "*all*": {
+            "n": 379,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.01
+            ]
+          },
+          "ood-college-essay": {
+            "n": 70,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.052
+            ]
+          },
+          "ood-cs224n": {
+            "n": 75,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0487
+            ]
+          },
+          "ood-gb-essay": {
+            "n": 148,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0253
+            ]
+          },
+          "ood-hewlett": {
+            "n": 86,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0428
+            ]
+          }
+        }
+      },
+      "ood|20-49": {
+        "human": {
+          "*all*": {
+            "n": 453,
+            "flagged": 15,
+            "false_flag": 0.0331,
+            "ci95": [
+              0.0202,
+              0.0539
+            ]
+          },
+          "ood-college-essay": {
+            "n": 70,
+            "flagged": 7,
+            "false_flag": 0.1,
+            "ci95": [
+              0.0493,
+              0.1923
+            ]
+          },
+          "ood-cs224n": {
+            "n": 145,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0258
+            ]
+          },
+          "ood-gb-essay": {
+            "n": 150,
+            "flagged": 6,
+            "false_flag": 0.04,
+            "ci95": [
+              0.0185,
+              0.0845
+            ]
+          },
+          "ood-hewlett": {
+            "n": 88,
+            "flagged": 2,
+            "false_flag": 0.0227,
+            "ci95": [
+              0.0063,
+              0.0791
+            ]
+          }
+        }
+      },
+      "ood|50-149": {
+        "human": {
+          "*all*": {
+            "n": 449,
+            "flagged": 1,
+            "false_flag": 0.0022,
+            "ci95": [
+              0.0004,
+              0.0125
+            ]
+          },
+          "ood-college-essay": {
+            "n": 70,
+            "flagged": 1,
+            "false_flag": 0.0143,
+            "ci95": [
+              0.0025,
+              0.0766
+            ]
+          },
+          "ood-cs224n": {
+            "n": 142,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0263
+            ]
+          },
+          "ood-gb-essay": {
+            "n": 149,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0251
+            ]
+          },
+          "ood-hewlett": {
+            "n": 88,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0418
+            ]
+          }
+        }
+      },
+      "tune": {
+        "ai": {
+          "*all*|chatgpt": {
+            "n": 1694,
+            "flagged": 1622,
+            "catch": 0.9575,
+            "ci95": [
+              0.9468,
+              0.9661
+            ]
+          },
+          "*all*|claude": {
+            "n": 1696,
+            "flagged": 1548,
+            "catch": 0.9127,
+            "ci95": [
+              0.8984,
+              0.9253
+            ]
+          },
+          "chatgpt|chatgpt": {
+            "n": 1694,
+            "flagged": 1622,
+            "catch": 0.9575,
+            "ci95": [
+              0.9468,
+              0.9661
+            ]
+          },
+          "claude|claude": {
+            "n": 1696,
+            "flagged": 1548,
+            "catch": 0.9127,
+            "ci95": [
+              0.8984,
+              0.9253
+            ]
+          }
+        },
+        "human": {
+          "*all*": {
+            "n": 1752,
+            "flagged": 17,
+            "false_flag": 0.0097,
+            "ci95": [
+              0.0061,
+              0.0155
+            ]
+          },
+          "*non_native*": {
+            "n": 161,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0233
+            ]
+          },
+          "amazon-reviews": {
+            "n": 76,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0481
+            ]
+          },
+          "arxiv": {
+            "n": 207,
+            "flagged": 3,
+            "false_flag": 0.0145,
+            "ci95": [
+              0.0049,
+              0.0417
+            ]
+          },
+          "blogs": {
+            "n": 118,
+            "flagged": 1,
+            "false_flag": 0.0085,
+            "ci95": [
+              0.0015,
+              0.0464
+            ]
+          },
+          "essayforum": {
+            "n": 270,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.014
+            ]
+          },
+          "ghostbuster-news": {
+            "n": 45,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0787
+            ]
+          },
+          "ghostbuster-wp": {
+            "n": 45,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0787
+            ]
+          },
+          "persuade": {
+            "n": 496,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0077
+            ]
+          },
+          "reddit": {
+            "n": 114,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0326
+            ]
+          },
+          "stackexchange": {
+            "n": 123,
+            "flagged": 3,
+            "false_flag": 0.0244,
+            "ci95": [
+              0.0083,
+              0.0693
+            ]
+          },
+          "wikipedia": {
+            "n": 258,
+            "flagged": 10,
+            "false_flag": 0.0388,
+            "ci95": [
+              0.0212,
+              0.0699
+            ]
+          }
+        }
+      },
+      "tune|150+": {
+        "ai": {
+          "*all*|chatgpt": {
+            "n": 431,
+            "flagged": 430,
+            "catch": 0.9977,
+            "ci95": [
+              0.987,
+              0.9996
+            ]
+          },
+          "*all*|claude": {
+            "n": 440,
+            "flagged": 436,
+            "catch": 0.9909,
+            "ci95": [
+              0.9769,
+              0.9965
+            ]
+          },
+          "chatgpt|chatgpt": {
+            "n": 431,
+            "flagged": 430,
+            "catch": 0.9977,
+            "ci95": [
+              0.987,
+              0.9996
+            ]
+          },
+          "claude|claude": {
+            "n": 440,
+            "flagged": 436,
+            "catch": 0.9909,
+            "ci95": [
+              0.9769,
+              0.9965
+            ]
+          }
+        },
+        "human": {
+          "*all*": {
+            "n": 491,
+            "flagged": 1,
+            "false_flag": 0.002,
+            "ci95": [
+              0.0004,
+              0.0114
+            ]
+          },
+          "*non_native*": {
+            "n": 54,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0664
+            ]
+          },
+          "amazon-reviews": {
+            "n": 2,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.6576
+            ]
+          },
+          "arxiv": {
+            "n": 30,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.1135
+            ]
+          },
+          "blogs": {
+            "n": 36,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0964
+            ]
+          },
+          "essayforum": {
+            "n": 90,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0409
+            ]
+          },
+          "ghostbuster-news": {
+            "n": 15,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.2039
+            ]
+          },
+          "ghostbuster-wp": {
+            "n": 15,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.2039
+            ]
+          },
+          "persuade": {
+            "n": 166,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0226
+            ]
+          },
+          "reddit": {
+            "n": 25,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.1332
+            ]
+          },
+          "stackexchange": {
+            "n": 33,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.1043
+            ]
+          },
+          "wikipedia": {
+            "n": 79,
+            "flagged": 1,
+            "false_flag": 0.0127,
+            "ci95": [
+              0.0022,
+              0.0683
+            ]
+          }
+        }
+      },
+      "tune|20-49": {
+        "ai": {
+          "*all*|chatgpt": {
+            "n": 649,
+            "flagged": 588,
+            "catch": 0.906,
+            "ci95": [
+              0.8811,
+              0.9261
+            ]
+          },
+          "*all*|claude": {
+            "n": 632,
+            "flagged": 522,
+            "catch": 0.8259,
+            "ci95": [
+              0.7944,
+              0.8535
+            ]
+          },
+          "chatgpt|chatgpt": {
+            "n": 649,
+            "flagged": 588,
+            "catch": 0.906,
+            "ci95": [
+              0.8811,
+              0.9261
+            ]
+          },
+          "claude|claude": {
+            "n": 632,
+            "flagged": 522,
+            "catch": 0.8259,
+            "ci95": [
+              0.7944,
+              0.8535
+            ]
+          }
+        },
+        "human": {
+          "*all*": {
+            "n": 636,
+            "flagged": 11,
+            "false_flag": 0.0173,
+            "ci95": [
+              0.0097,
+              0.0307
+            ]
+          },
+          "*non_native*": {
+            "n": 53,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0676
+            ]
+          },
+          "amazon-reviews": {
+            "n": 41,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0857
+            ]
+          },
+          "arxiv": {
+            "n": 90,
+            "flagged": 3,
+            "false_flag": 0.0333,
+            "ci95": [
+              0.0114,
+              0.0935
+            ]
+          },
+          "blogs": {
+            "n": 41,
+            "flagged": 1,
+            "false_flag": 0.0244,
+            "ci95": [
+              0.0043,
+              0.126
+            ]
+          },
+          "essayforum": {
+            "n": 90,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0409
+            ]
+          },
+          "ghostbuster-news": {
+            "n": 15,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.2039
+            ]
+          },
+          "ghostbuster-wp": {
+            "n": 15,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.2039
+            ]
+          },
+          "persuade": {
+            "n": 165,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0228
+            ]
+          },
+          "reddit": {
+            "n": 44,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0803
+            ]
+          },
+          "stackexchange": {
+            "n": 45,
+            "flagged": 2,
+            "false_flag": 0.0444,
+            "ci95": [
+              0.0123,
+              0.1483
+            ]
+          },
+          "wikipedia": {
+            "n": 90,
+            "flagged": 5,
+            "false_flag": 0.0556,
+            "ci95": [
+              0.024,
+              0.1235
+            ]
+          }
+        }
+      },
+      "tune|50-149": {
+        "ai": {
+          "*all*|chatgpt": {
+            "n": 614,
+            "flagged": 604,
+            "catch": 0.9837,
+            "ci95": [
+              0.9703,
+              0.9911
+            ]
+          },
+          "*all*|claude": {
+            "n": 624,
+            "flagged": 590,
+            "catch": 0.9455,
+            "ci95": [
+              0.9248,
+              0.9607
+            ]
+          },
+          "chatgpt|chatgpt": {
+            "n": 614,
+            "flagged": 604,
+            "catch": 0.9837,
+            "ci95": [
+              0.9703,
+              0.9911
+            ]
+          },
+          "claude|claude": {
+            "n": 624,
+            "flagged": 590,
+            "catch": 0.9455,
+            "ci95": [
+              0.9248,
+              0.9607
+            ]
+          }
+        },
+        "human": {
+          "*all*": {
+            "n": 625,
+            "flagged": 5,
+            "false_flag": 0.008,
+            "ci95": [
+              0.0034,
+              0.0186
+            ]
+          },
+          "*non_native*": {
+            "n": 54,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0664
+            ]
+          },
+          "amazon-reviews": {
+            "n": 33,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.1043
+            ]
+          },
+          "arxiv": {
+            "n": 87,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0423
+            ]
+          },
+          "blogs": {
+            "n": 41,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0857
+            ]
+          },
+          "essayforum": {
+            "n": 90,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0409
+            ]
+          },
+          "ghostbuster-news": {
+            "n": 15,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.2039
+            ]
+          },
+          "ghostbuster-wp": {
+            "n": 15,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.2039
+            ]
+          },
+          "persuade": {
+            "n": 165,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0228
+            ]
+          },
+          "reddit": {
+            "n": 45,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0787
+            ]
+          },
+          "stackexchange": {
+            "n": 45,
+            "flagged": 1,
+            "false_flag": 0.0222,
+            "ci95": [
+              0.0039,
+              0.1157
+            ]
+          },
+          "wikipedia": {
+            "n": 89,
+            "flagged": 4,
+            "false_flag": 0.0449,
+            "ci95": [
+              0.0176,
+              0.1099
+            ]
+          }
+        }
+      }
+    },
+    "combined": {
+      "heldout": {
+        "ai": {
+          "*all*|chatgpt": {
+            "n": 1696,
+            "flagged": 1651,
+            "catch": 0.9735,
+            "ci95": [
+              0.9647,
+              0.9801
+            ]
+          },
+          "*all*|claude": {
+            "n": 1669,
+            "flagged": 1523,
+            "catch": 0.9125,
+            "ci95": [
+              0.898,
+              0.9251
+            ]
+          },
+          "chatgpt|chatgpt": {
+            "n": 1696,
+            "flagged": 1651,
+            "catch": 0.9735,
+            "ci95": [
+              0.9647,
+              0.9801
+            ]
+          },
+          "claude|claude": {
+            "n": 1669,
+            "flagged": 1523,
+            "catch": 0.9125,
+            "ci95": [
+              0.898,
+              0.9251
+            ]
+          }
+        },
+        "human": {
+          "*all*": {
+            "n": 1724,
+            "flagged": 16,
+            "false_flag": 0.0093,
+            "ci95": [
+              0.0057,
+              0.015
+            ]
+          },
+          "*non_native*": {
+            "n": 157,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0239
+            ]
+          },
+          "amazon-reviews": {
+            "n": 70,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.052
+            ]
+          },
+          "arxiv": {
+            "n": 211,
+            "flagged": 3,
+            "false_flag": 0.0142,
+            "ci95": [
+              0.0048,
+              0.041
+            ]
+          },
+          "blogs": {
+            "n": 116,
+            "flagged": 1,
+            "false_flag": 0.0086,
+            "ci95": [
+              0.0015,
+              0.0472
+            ]
+          },
+          "essayforum": {
+            "n": 270,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.014
+            ]
+          },
+          "ghostbuster-news": {
+            "n": 45,
+            "flagged": 2,
+            "false_flag": 0.0444,
+            "ci95": [
+              0.0123,
+              0.1483
+            ]
+          },
+          "ghostbuster-wp": {
+            "n": 44,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0803
+            ]
+          },
+          "persuade": {
+            "n": 486,
+            "flagged": 2,
+            "false_flag": 0.0041,
+            "ci95": [
+              0.0011,
+              0.0149
+            ]
+          },
+          "reddit": {
+            "n": 108,
+            "flagged": 3,
+            "false_flag": 0.0278,
+            "ci95": [
+              0.0095,
+              0.0785
+            ]
+          },
+          "stackexchange": {
+            "n": 114,
+            "flagged": 2,
+            "false_flag": 0.0175,
+            "ci95": [
+              0.0048,
+              0.0617
+            ]
+          },
+          "wikipedia": {
+            "n": 260,
+            "flagged": 3,
+            "false_flag": 0.0115,
+            "ci95": [
+              0.0039,
+              0.0334
+            ]
+          }
+        }
+      },
+      "heldout|150+": {
+        "ai": {
+          "*all*|chatgpt": {
+            "n": 439,
+            "flagged": 439,
+            "catch": 1.0,
+            "ci95": [
+              0.9913,
+              1.0
+            ]
+          },
+          "*all*|claude": {
+            "n": 430,
+            "flagged": 426,
+            "catch": 0.9907,
+            "ci95": [
+              0.9763,
+              0.9964
+            ]
+          },
+          "chatgpt|chatgpt": {
+            "n": 439,
+            "flagged": 439,
+            "catch": 1.0,
+            "ci95": [
+              0.9913,
+              1.0
+            ]
+          },
+          "claude|claude": {
+            "n": 430,
+            "flagged": 426,
+            "catch": 0.9907,
+            "ci95": [
+              0.9763,
+              0.9964
+            ]
+          }
+        },
+        "human": {
+          "*all*": {
+            "n": 478,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.008
+            ]
+          },
+          "*non_native*": {
+            "n": 52,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0688
+            ]
+          },
+          "amazon-reviews": {
+            "n": 3,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.5615
+            ]
+          },
+          "arxiv": {
+            "n": 35,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0989
+            ]
+          },
+          "blogs": {
+            "n": 34,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.1015
+            ]
+          },
+          "essayforum": {
+            "n": 90,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0409
+            ]
+          },
+          "ghostbuster-news": {
+            "n": 15,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.2039
+            ]
+          },
+          "ghostbuster-wp": {
+            "n": 14,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.2153
+            ]
+          },
+          "persuade": {
+            "n": 161,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0233
+            ]
+          },
+          "reddit": {
+            "n": 20,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.1611
+            ]
+          },
+          "stackexchange": {
+            "n": 25,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.1332
+            ]
+          },
+          "wikipedia": {
+            "n": 81,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0453
+            ]
+          }
+        }
+      },
+      "heldout|20-49": {
+        "ai": {
+          "*all*|chatgpt": {
+            "n": 646,
+            "flagged": 602,
+            "catch": 0.9319,
+            "ci95": [
+              0.9098,
+              0.9489
+            ]
+          },
+          "*all*|claude": {
+            "n": 629,
+            "flagged": 509,
+            "catch": 0.8092,
+            "ci95": [
+              0.7767,
+              0.838
+            ]
+          },
+          "chatgpt|chatgpt": {
+            "n": 646,
+            "flagged": 602,
+            "catch": 0.9319,
+            "ci95": [
+              0.9098,
+              0.9489
+            ]
+          },
+          "claude|claude": {
+            "n": 629,
+            "flagged": 509,
+            "catch": 0.8092,
+            "ci95": [
+              0.7767,
+              0.838
+            ]
+          }
+        },
+        "human": {
+          "*all*": {
+            "n": 630,
+            "flagged": 11,
+            "false_flag": 0.0175,
+            "ci95": [
+              0.0098,
+              0.031
+            ]
+          },
+          "*non_native*": {
+            "n": 52,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0688
+            ]
+          },
+          "amazon-reviews": {
+            "n": 38,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0918
+            ]
+          },
+          "arxiv": {
+            "n": 90,
+            "flagged": 2,
+            "false_flag": 0.0222,
+            "ci95": [
+              0.0061,
+              0.0774
+            ]
+          },
+          "blogs": {
+            "n": 41,
+            "flagged": 1,
+            "false_flag": 0.0244,
+            "ci95": [
+              0.0043,
+              0.126
+            ]
+          },
+          "essayforum": {
+            "n": 90,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0409
+            ]
+          },
+          "ghostbuster-news": {
+            "n": 15,
+            "flagged": 2,
+            "false_flag": 0.1333,
+            "ci95": [
+              0.0374,
+              0.3788
+            ]
+          },
+          "ghostbuster-wp": {
+            "n": 15,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.2039
+            ]
+          },
+          "persuade": {
+            "n": 162,
+            "flagged": 2,
+            "false_flag": 0.0123,
+            "ci95": [
+              0.0034,
+              0.0439
+            ]
+          },
+          "reddit": {
+            "n": 44,
+            "flagged": 2,
+            "false_flag": 0.0455,
+            "ci95": [
+              0.0126,
+              0.1514
+            ]
+          },
+          "stackexchange": {
+            "n": 45,
+            "flagged": 1,
+            "false_flag": 0.0222,
+            "ci95": [
+              0.0039,
+              0.1157
+            ]
+          },
+          "wikipedia": {
+            "n": 90,
+            "flagged": 1,
+            "false_flag": 0.0111,
+            "ci95": [
+              0.002,
+              0.0603
+            ]
+          }
+        }
+      },
+      "heldout|50-149": {
+        "ai": {
+          "*all*|chatgpt": {
+            "n": 611,
+            "flagged": 610,
+            "catch": 0.9984,
+            "ci95": [
+              0.9908,
+              0.9997
+            ]
+          },
+          "*all*|claude": {
+            "n": 610,
+            "flagged": 588,
+            "catch": 0.9639,
+            "ci95": [
+              0.946,
+              0.9761
+            ]
+          },
+          "chatgpt|chatgpt": {
+            "n": 611,
+            "flagged": 610,
+            "catch": 0.9984,
+            "ci95": [
+              0.9908,
+              0.9997
+            ]
+          },
+          "claude|claude": {
+            "n": 610,
+            "flagged": 588,
+            "catch": 0.9639,
+            "ci95": [
+              0.946,
+              0.9761
+            ]
+          }
+        },
+        "human": {
+          "*all*": {
+            "n": 616,
+            "flagged": 5,
+            "false_flag": 0.0081,
+            "ci95": [
+              0.0035,
+              0.0189
+            ]
+          },
+          "*non_native*": {
+            "n": 53,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0676
+            ]
+          },
+          "amazon-reviews": {
+            "n": 29,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.117
+            ]
+          },
+          "arxiv": {
+            "n": 86,
+            "flagged": 1,
+            "false_flag": 0.0116,
+            "ci95": [
+              0.0021,
+              0.063
+            ]
+          },
+          "blogs": {
+            "n": 41,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0857
+            ]
+          },
+          "essayforum": {
+            "n": 90,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0409
+            ]
+          },
+          "ghostbuster-news": {
+            "n": 15,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.2039
+            ]
+          },
+          "ghostbuster-wp": {
+            "n": 15,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.2039
+            ]
+          },
+          "persuade": {
+            "n": 163,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.023
+            ]
+          },
+          "reddit": {
+            "n": 44,
+            "flagged": 1,
+            "false_flag": 0.0227,
+            "ci95": [
+              0.004,
+              0.1181
+            ]
+          },
+          "stackexchange": {
+            "n": 44,
+            "flagged": 1,
+            "false_flag": 0.0227,
+            "ci95": [
+              0.004,
+              0.1181
+            ]
+          },
+          "wikipedia": {
+            "n": 89,
+            "flagged": 2,
+            "false_flag": 0.0225,
+            "ci95": [
+              0.0062,
+              0.0783
+            ]
+          }
+        }
+      },
+      "holdout": {
+        "ai": {
+          "*all*|chatgpt": {
+            "n": 1181,
+            "flagged": 1122,
+            "catch": 0.95,
+            "ci95": [
+              0.9361,
+              0.9611
+            ]
+          },
+          "*all*|claude": {
+            "n": 1150,
+            "flagged": 985,
+            "catch": 0.8565,
+            "ci95": [
+              0.8351,
+              0.8756
+            ]
+          },
+          "chatgpt|chatgpt": {
+            "n": 1181,
+            "flagged": 1122,
+            "catch": 0.95,
+            "ci95": [
+              0.9361,
+              0.9611
+            ]
+          },
+          "claude|claude": {
+            "n": 1150,
+            "flagged": 985,
+            "catch": 0.8565,
+            "ci95": [
+              0.8351,
+              0.8756
+            ]
+          }
+        },
+        "human": {
+          "*all*": {
+            "n": 809,
+            "flagged": 21,
+            "false_flag": 0.026,
+            "ci95": [
+              0.017,
+              0.0394
+            ]
+          },
+          "*non_native*": {
+            "n": 809,
+            "flagged": 21,
+            "false_flag": 0.026,
+            "ci95": [
+              0.017,
+              0.0394
+            ]
+          },
+          "ellipse": {
+            "n": 633,
+            "flagged": 8,
+            "false_flag": 0.0126,
+            "ci95": [
+              0.0064,
+              0.0247
+            ]
+          },
+          "toefl91": {
+            "n": 176,
+            "flagged": 13,
+            "false_flag": 0.0739,
+            "ci95": [
+              0.0437,
+              0.1223
+            ]
+          }
+        }
+      },
+      "holdout|150+": {
+        "ai": {
+          "*all*|chatgpt": {
+            "n": 323,
+            "flagged": 322,
+            "catch": 0.9969,
+            "ci95": [
+              0.9827,
+              0.9995
+            ]
+          },
+          "*all*|claude": {
+            "n": 317,
+            "flagged": 304,
+            "catch": 0.959,
+            "ci95": [
+              0.9311,
+              0.9759
+            ]
+          },
+          "chatgpt|chatgpt": {
+            "n": 323,
+            "flagged": 322,
+            "catch": 0.9969,
+            "ci95": [
+              0.9827,
+              0.9995
+            ]
+          },
+          "claude|claude": {
+            "n": 317,
+            "flagged": 304,
+            "catch": 0.959,
+            "ci95": [
+              0.9311,
+              0.9759
+            ]
+          }
+        },
+        "human": {
+          "*all*": {
+            "n": 208,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0181
+            ]
+          },
+          "*non_native*": {
+            "n": 208,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0181
+            ]
+          },
+          "ellipse": {
+            "n": 208,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0181
+            ]
+          }
+        }
+      },
+      "holdout|20-49": {
+        "ai": {
+          "*all*|chatgpt": {
+            "n": 430,
+            "flagged": 380,
+            "catch": 0.8837,
+            "ci95": [
+              0.85,
+              0.9107
+            ]
+          },
+          "*all*|claude": {
+            "n": 417,
+            "flagged": 303,
+            "catch": 0.7266,
+            "ci95": [
+              0.6819,
+              0.7672
+            ]
+          },
+          "chatgpt|chatgpt": {
+            "n": 430,
+            "flagged": 380,
+            "catch": 0.8837,
+            "ci95": [
+              0.85,
+              0.9107
+            ]
+          },
+          "claude|claude": {
+            "n": 417,
+            "flagged": 303,
+            "catch": 0.7266,
+            "ci95": [
+              0.6819,
+              0.7672
+            ]
+          }
+        },
+        "human": {
+          "*all*": {
+            "n": 297,
+            "flagged": 18,
+            "false_flag": 0.0606,
+            "ci95": [
+              0.0387,
+              0.0938
+            ]
+          },
+          "*non_native*": {
+            "n": 297,
+            "flagged": 18,
+            "false_flag": 0.0606,
+            "ci95": [
+              0.0387,
+              0.0938
+            ]
+          },
+          "ellipse": {
+            "n": 210,
+            "flagged": 8,
+            "false_flag": 0.0381,
+            "ci95": [
+              0.0194,
+              0.0734
+            ]
+          },
+          "toefl91": {
+            "n": 87,
+            "flagged": 10,
+            "false_flag": 0.1149,
+            "ci95": [
+              0.0636,
+              0.1988
+            ]
+          }
+        }
+      },
+      "holdout|50-149": {
+        "ai": {
+          "*all*|chatgpt": {
+            "n": 428,
+            "flagged": 420,
+            "catch": 0.9813,
+            "ci95": [
+              0.9636,
+              0.9905
+            ]
+          },
+          "*all*|claude": {
+            "n": 416,
+            "flagged": 378,
+            "catch": 0.9087,
+            "ci95": [
+              0.8771,
+              0.9327
+            ]
+          },
+          "chatgpt|chatgpt": {
+            "n": 428,
+            "flagged": 420,
+            "catch": 0.9813,
+            "ci95": [
+              0.9636,
+              0.9905
+            ]
+          },
+          "claude|claude": {
+            "n": 416,
+            "flagged": 378,
+            "catch": 0.9087,
+            "ci95": [
+              0.8771,
+              0.9327
+            ]
+          }
+        },
+        "human": {
+          "*all*": {
+            "n": 304,
+            "flagged": 3,
+            "false_flag": 0.0099,
+            "ci95": [
+              0.0034,
+              0.0286
+            ]
+          },
+          "*non_native*": {
+            "n": 304,
+            "flagged": 3,
+            "false_flag": 0.0099,
+            "ci95": [
+              0.0034,
+              0.0286
+            ]
+          },
+          "ellipse": {
+            "n": 215,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0176
+            ]
+          },
+          "toefl91": {
+            "n": 89,
+            "flagged": 3,
+            "false_flag": 0.0337,
+            "ci95": [
+              0.0115,
+              0.0945
+            ]
+          }
+        }
+      },
+      "ood": {
+        "human": {
+          "*all*": {
+            "n": 1281,
+            "flagged": 16,
+            "false_flag": 0.0125,
+            "ci95": [
+              0.0077,
+              0.0202
+            ]
+          },
+          "ood-college-essay": {
+            "n": 210,
+            "flagged": 8,
+            "false_flag": 0.0381,
+            "ci95": [
+              0.0194,
+              0.0734
+            ]
+          },
+          "ood-cs224n": {
+            "n": 362,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0105
+            ]
+          },
+          "ood-gb-essay": {
+            "n": 447,
+            "flagged": 6,
+            "false_flag": 0.0134,
+            "ci95": [
+              0.0062,
+              0.029
+            ]
+          },
+          "ood-hewlett": {
+            "n": 262,
+            "flagged": 2,
+            "false_flag": 0.0076,
+            "ci95": [
+              0.0021,
+              0.0274
+            ]
+          }
+        }
+      },
+      "ood|150+": {
+        "human": {
+          "*all*": {
+            "n": 379,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.01
+            ]
+          },
+          "ood-college-essay": {
+            "n": 70,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.052
+            ]
+          },
+          "ood-cs224n": {
+            "n": 75,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0487
+            ]
+          },
+          "ood-gb-essay": {
+            "n": 148,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0253
+            ]
+          },
+          "ood-hewlett": {
+            "n": 86,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0428
+            ]
+          }
+        }
+      },
+      "ood|20-49": {
+        "human": {
+          "*all*": {
+            "n": 453,
+            "flagged": 15,
+            "false_flag": 0.0331,
+            "ci95": [
+              0.0202,
+              0.0539
+            ]
+          },
+          "ood-college-essay": {
+            "n": 70,
+            "flagged": 7,
+            "false_flag": 0.1,
+            "ci95": [
+              0.0493,
+              0.1923
+            ]
+          },
+          "ood-cs224n": {
+            "n": 145,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0258
+            ]
+          },
+          "ood-gb-essay": {
+            "n": 150,
+            "flagged": 6,
+            "false_flag": 0.04,
+            "ci95": [
+              0.0185,
+              0.0845
+            ]
+          },
+          "ood-hewlett": {
+            "n": 88,
+            "flagged": 2,
+            "false_flag": 0.0227,
+            "ci95": [
+              0.0063,
+              0.0791
+            ]
+          }
+        }
+      },
+      "ood|50-149": {
+        "human": {
+          "*all*": {
+            "n": 449,
+            "flagged": 1,
+            "false_flag": 0.0022,
+            "ci95": [
+              0.0004,
+              0.0125
+            ]
+          },
+          "ood-college-essay": {
+            "n": 70,
+            "flagged": 1,
+            "false_flag": 0.0143,
+            "ci95": [
+              0.0025,
+              0.0766
+            ]
+          },
+          "ood-cs224n": {
+            "n": 142,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0263
+            ]
+          },
+          "ood-gb-essay": {
+            "n": 149,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0251
+            ]
+          },
+          "ood-hewlett": {
+            "n": 88,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0418
+            ]
+          }
+        }
+      },
+      "tune": {
+        "ai": {
+          "*all*|chatgpt": {
+            "n": 1694,
+            "flagged": 1626,
+            "catch": 0.9599,
+            "ci95": [
+              0.9494,
+              0.9682
+            ]
+          },
+          "*all*|claude": {
+            "n": 1696,
+            "flagged": 1554,
+            "catch": 0.9163,
+            "ci95": [
+              0.9021,
+              0.9285
+            ]
+          },
+          "chatgpt|chatgpt": {
+            "n": 1694,
+            "flagged": 1626,
+            "catch": 0.9599,
+            "ci95": [
+              0.9494,
+              0.9682
+            ]
+          },
+          "claude|claude": {
+            "n": 1696,
+            "flagged": 1554,
+            "catch": 0.9163,
+            "ci95": [
+              0.9021,
+              0.9285
+            ]
+          }
+        },
+        "human": {
+          "*all*": {
+            "n": 1752,
+            "flagged": 18,
+            "false_flag": 0.0103,
+            "ci95": [
+              0.0065,
+              0.0162
+            ]
+          },
+          "*non_native*": {
+            "n": 161,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0233
+            ]
+          },
+          "amazon-reviews": {
+            "n": 76,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0481
+            ]
+          },
+          "arxiv": {
+            "n": 207,
+            "flagged": 3,
+            "false_flag": 0.0145,
+            "ci95": [
+              0.0049,
+              0.0417
+            ]
+          },
+          "blogs": {
+            "n": 118,
+            "flagged": 1,
+            "false_flag": 0.0085,
+            "ci95": [
+              0.0015,
+              0.0464
+            ]
+          },
+          "essayforum": {
+            "n": 270,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.014
+            ]
+          },
+          "ghostbuster-news": {
+            "n": 45,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0787
+            ]
+          },
+          "ghostbuster-wp": {
+            "n": 45,
+            "flagged": 1,
+            "false_flag": 0.0222,
+            "ci95": [
+              0.0039,
+              0.1157
+            ]
+          },
+          "persuade": {
+            "n": 496,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0077
+            ]
+          },
+          "reddit": {
+            "n": 114,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0326
+            ]
+          },
+          "stackexchange": {
+            "n": 123,
+            "flagged": 3,
+            "false_flag": 0.0244,
+            "ci95": [
+              0.0083,
+              0.0693
+            ]
+          },
+          "wikipedia": {
+            "n": 258,
+            "flagged": 10,
+            "false_flag": 0.0388,
+            "ci95": [
+              0.0212,
+              0.0699
+            ]
+          }
+        }
+      },
+      "tune|150+": {
+        "ai": {
+          "*all*|chatgpt": {
+            "n": 431,
+            "flagged": 430,
+            "catch": 0.9977,
+            "ci95": [
+              0.987,
+              0.9996
+            ]
+          },
+          "*all*|claude": {
+            "n": 440,
+            "flagged": 436,
+            "catch": 0.9909,
+            "ci95": [
+              0.9769,
+              0.9965
+            ]
+          },
+          "chatgpt|chatgpt": {
+            "n": 431,
+            "flagged": 430,
+            "catch": 0.9977,
+            "ci95": [
+              0.987,
+              0.9996
+            ]
+          },
+          "claude|claude": {
+            "n": 440,
+            "flagged": 436,
+            "catch": 0.9909,
+            "ci95": [
+              0.9769,
+              0.9965
+            ]
+          }
+        },
+        "human": {
+          "*all*": {
+            "n": 491,
+            "flagged": 1,
+            "false_flag": 0.002,
+            "ci95": [
+              0.0004,
+              0.0114
+            ]
+          },
+          "*non_native*": {
+            "n": 54,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0664
+            ]
+          },
+          "amazon-reviews": {
+            "n": 2,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.6576
+            ]
+          },
+          "arxiv": {
+            "n": 30,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.1135
+            ]
+          },
+          "blogs": {
+            "n": 36,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0964
+            ]
+          },
+          "essayforum": {
+            "n": 90,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0409
+            ]
+          },
+          "ghostbuster-news": {
+            "n": 15,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.2039
+            ]
+          },
+          "ghostbuster-wp": {
+            "n": 15,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.2039
+            ]
+          },
+          "persuade": {
+            "n": 166,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0226
+            ]
+          },
+          "reddit": {
+            "n": 25,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.1332
+            ]
+          },
+          "stackexchange": {
+            "n": 33,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.1043
+            ]
+          },
+          "wikipedia": {
+            "n": 79,
+            "flagged": 1,
+            "false_flag": 0.0127,
+            "ci95": [
+              0.0022,
+              0.0683
+            ]
+          }
+        }
+      },
+      "tune|20-49": {
+        "ai": {
+          "*all*|chatgpt": {
+            "n": 649,
+            "flagged": 592,
+            "catch": 0.9122,
+            "ci95": [
+              0.8879,
+              0.9316
+            ]
+          },
+          "*all*|claude": {
+            "n": 632,
+            "flagged": 525,
+            "catch": 0.8307,
+            "ci95": [
+              0.7995,
+              0.8579
+            ]
+          },
+          "chatgpt|chatgpt": {
+            "n": 649,
+            "flagged": 592,
+            "catch": 0.9122,
+            "ci95": [
+              0.8879,
+              0.9316
+            ]
+          },
+          "claude|claude": {
+            "n": 632,
+            "flagged": 525,
+            "catch": 0.8307,
+            "ci95": [
+              0.7995,
+              0.8579
+            ]
+          }
+        },
+        "human": {
+          "*all*": {
+            "n": 636,
+            "flagged": 12,
+            "false_flag": 0.0189,
+            "ci95": [
+              0.0108,
+              0.0327
+            ]
+          },
+          "*non_native*": {
+            "n": 53,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0676
+            ]
+          },
+          "amazon-reviews": {
+            "n": 41,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0857
+            ]
+          },
+          "arxiv": {
+            "n": 90,
+            "flagged": 3,
+            "false_flag": 0.0333,
+            "ci95": [
+              0.0114,
+              0.0935
+            ]
+          },
+          "blogs": {
+            "n": 41,
+            "flagged": 1,
+            "false_flag": 0.0244,
+            "ci95": [
+              0.0043,
+              0.126
+            ]
+          },
+          "essayforum": {
+            "n": 90,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0409
+            ]
+          },
+          "ghostbuster-news": {
+            "n": 15,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.2039
+            ]
+          },
+          "ghostbuster-wp": {
+            "n": 15,
+            "flagged": 1,
+            "false_flag": 0.0667,
+            "ci95": [
+              0.0119,
+              0.2982
+            ]
+          },
+          "persuade": {
+            "n": 165,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0228
+            ]
+          },
+          "reddit": {
+            "n": 44,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0803
+            ]
+          },
+          "stackexchange": {
+            "n": 45,
+            "flagged": 2,
+            "false_flag": 0.0444,
+            "ci95": [
+              0.0123,
+              0.1483
+            ]
+          },
+          "wikipedia": {
+            "n": 90,
+            "flagged": 5,
+            "false_flag": 0.0556,
+            "ci95": [
+              0.024,
+              0.1235
+            ]
+          }
+        }
+      },
+      "tune|50-149": {
+        "ai": {
+          "*all*|chatgpt": {
+            "n": 614,
+            "flagged": 604,
+            "catch": 0.9837,
+            "ci95": [
+              0.9703,
+              0.9911
+            ]
+          },
+          "*all*|claude": {
+            "n": 624,
+            "flagged": 593,
+            "catch": 0.9503,
+            "ci95": [
+              0.9303,
+              0.9648
+            ]
+          },
+          "chatgpt|chatgpt": {
+            "n": 614,
+            "flagged": 604,
+            "catch": 0.9837,
+            "ci95": [
+              0.9703,
+              0.9911
+            ]
+          },
+          "claude|claude": {
+            "n": 624,
+            "flagged": 593,
+            "catch": 0.9503,
+            "ci95": [
+              0.9303,
+              0.9648
+            ]
+          }
+        },
+        "human": {
+          "*all*": {
+            "n": 625,
+            "flagged": 5,
+            "false_flag": 0.008,
+            "ci95": [
+              0.0034,
+              0.0186
+            ]
+          },
+          "*non_native*": {
+            "n": 54,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0664
+            ]
+          },
+          "amazon-reviews": {
+            "n": 33,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.1043
+            ]
+          },
+          "arxiv": {
+            "n": 87,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0423
+            ]
+          },
+          "blogs": {
+            "n": 41,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0857
+            ]
+          },
+          "essayforum": {
+            "n": 90,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0409
+            ]
+          },
+          "ghostbuster-news": {
+            "n": 15,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.2039
+            ]
+          },
+          "ghostbuster-wp": {
+            "n": 15,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.2039
+            ]
+          },
+          "persuade": {
+            "n": 165,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0228
+            ]
+          },
+          "reddit": {
+            "n": 45,
+            "flagged": 0,
+            "false_flag": 0.0,
+            "ci95": [
+              0.0,
+              0.0787
+            ]
+          },
+          "stackexchange": {
+            "n": 45,
+            "flagged": 1,
+            "false_flag": 0.0222,
+            "ci95": [
+              0.0039,
+              0.1157
+            ]
+          },
+          "wikipedia": {
+            "n": 89,
+            "flagged": 4,
+            "false_flag": 0.0449,
+            "ci95": [
+              0.0176,
+              0.1099
+            ]
+          }
+        }
+      }
+    }
+  },
+  "binoculars": {
+    "files": [
+      "/Users/nicky/workspace/projects/squint/calibration/data/scores-falcon-7b.jsonl"
+    ],
+    "joined": 1780,
+    "text_mismatch": 0,
+    "errors": 0,
+    "pairs": [
+      "{\"observer\": \"Falcon-7B (4-bit)\", \"performer\": \"Falcon-7B-Instruct (4-bit)\"}"
+    ]
+  },
+  "binoculars_needed": 12872,
+  "rows_scored": 14652,
+  "limited": false
+}

@@ -1,0 +1,55 @@
+{
+  "night": "2026-10-29",
+  "report_date": "2026-10-30",
+  "exit": 3,
+  "stages": {
+    "fetch": {
+      "status": "skipped",
+      "at": "2026-10-29T23:00:05",
+      "reason": "human data complete"
+    },
+    "plan": {
+      "status": "done",
+      "at": "2026-10-29T23:00:06",
+      "rc": 0
+    },
+    "generate": {
+      "status": "done",
+      "at": "2026-10-30T08:45:29",
+      "generators": [
+        "chatgpt",
+        "claude"
+      ],
+      "rcs": {
+        "generate-chatgpt": 0,
+        "generate-claude": 0
+      }
+    },
+    "build": {
+      "status": "done",
+      "at": "2026-10-29T23:00:42",
+      "rc": 0
+    },
+    "train": {
+      "status": "stopped",
+      "at": "2026-10-30T08:45:28",
+      "reason": "no time left before its deadline"
+    },
+    "evaluate": {
+      "status": "skipped",
+      "at": "2026-10-30T08:45:28",
+      "reason": "no finished run without a report"
+    },
+    "chart": {
+      "status": "done",
+      "at": "2026-10-30T08:45:29",
+      "rc": 0
+    },
+    "night": {
+      "status": "finished",
+      "at": "2026-10-30T08:45:29",
+      "exit": 3
+    }
+  },
+  "stub": false
+}
